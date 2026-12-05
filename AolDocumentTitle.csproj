@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <Platforms>x64</Platforms>
+    <PlatformTarget>x64</PlatformTarget>
+    <!-- aol-loader.dll and 0Harmony.dll to build against: build.sh fetches them. -->
+    <AolLoaderDir Condition="'$(AolLoaderDir)' == ''">$(MSBuildThisFileDirectory)lib</AolLoaderDir>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Product>Affinity Document Title</Product>
+    <AssemblyName>aol-document-title</AssemblyName>
+    <RootNamespace>AolDocumentTitle</RootNamespace>
+    <Description>Shows the active document's name in Affinity's menu bar. A plugin for the Affinity on Linux loader, by Joshua Facemyer.</Description>
+    <Version>1.0.0</Version>
+    <Company>Joshua Facemyer</Company>
+    <IncludeSourceRevisionInInformationalVersion Condition="'$(Configuration)' == 'Release'">false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <Reference Include="aol-loader">
+      <HintPath>$(AolLoaderDir)/aol-loader.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(AolLoaderDir)/0Harmony.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+    <Reference Include="System.Xaml" />
+  </ItemGroup>
+</Project>
